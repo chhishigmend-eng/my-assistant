@@ -12,147 +12,155 @@ app.get("/", (req, res) => {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Миний туслах AI</title>
-
 <style>
-* { box-sizing: border-box; }
-
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  padding: 25px;
   background: #101426;
   color: white;
-}
-
-header {
-  padding: 22px;
-  text-align: center;
-  background: #19213b;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-main {
-  max-width: 650px;
-  margin: 45px auto;
-  padding: 20px;
+  font-family: Arial;
   text-align: center;
 }
-
-.logo {
-  font-size: 65px;
-}
-
-h1 {
-  font-size: 32px;
-  color: #75a7ff;
-}
-
-.subtitle {
-  color: #b9c3dc;
-  line-height: 1.7;
-}
-
+h1 { color: #75a7ff; }
 .card {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
   background: #1c2745;
-  padding: 25px;
   border-radius: 20px;
-  margin-top: 30px;
 }
-
 input {
-  width: 100%;
-  padding: 17px;
-  border-radius: 12px;
+  width: 90%;
+  padding: 15px;
+  border-radius: 10px;
   border: none;
   font-size: 16px;
-  margin-top: 15px;
 }
-
 button {
   width: 100%;
-  padding: 16px;
-  margin-top: 12px;
+  padding: 15px;
+  margin-top: 15px;
   background: #477cff;
-  border: none;
-  border-radius: 12px;
   color: white;
+  border: none;
+  border-radius: 10px;
   font-size: 17px;
-  font-weight: bold;
 }
-
-.features {
-  margin-top: 30px;
+#answer {
+  white-space: pre-wrap;
   text-align: left;
-  line-height: 2.5;
-}
-
-footer {
-  color: #8995b5;
-  padding: 30px;
-  text-align: center;
+  line-height: 1.6;
 }
 </style>
 </head>
-
 <body>
 
-<header>🤖 МИНИЙ ТУСЛАХ AI</header>
-
-<main>
-
-<div class="logo">✨</div>
-
-<h1>Сайн байна уу!</h1>
-
-<p class="subtitle">
-Тавтай морилно уу.<br>
-Би таны хувийн ухаалаг туслах.
-</p>
+<h1>🤖 МИНИЙ ТУСЛАХ AI</h1>
+<p>Таны хувийн ухаалаг туслах</p>
 
 <div class="card">
 <h2>💬 Надаас асуугаарай</h2>
-
-<input id="question"
-placeholder="Асуух зүйлээ бичнэ үү...">
-
+<input id="question" placeholder="Асуултаа бичнэ үү...">
 <button onclick="askAI()">Асуулт илгээх</button>
-
 <p id="answer"></p>
 </div>
 
-<div class="features">
-<h2>Миний боломжууд</h2>
-📚 1–12-р ангийн хичээл<br>
-🎵 Дуу, шүлэг зохиох<br>
-🌍 Мэдээлэл, орчуулга<br>
-💡 Шинэ санаа, зөвлөгөө<br>
-🎤 Дуу хоолойгоор ярилцах
-</div>
-
-</main>
-
-<footer>
-© 2026 Миний туслах AI
-</footer>
-
 <script>
-function askAI() {
+async function askAI() {
   const q = document.getElementById("question").value;
+  const answer = document.getElementById("answer");
 
   if (!q.trim()) {
-    alert("Асуултаа бичнэ үү!");
+    answer.innerText = "Асуултаа бичнэ үү!";
     return;
   }
 
-  document.getElementById("answer").innerText =
-    "Таны асуулт: " + q +
-    "\\nAI холболтыг дараагийн алхамд тохируулна.";
+  answer.innerText = "AI бодож байна...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: q})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Алдаа гарлаа");
+    }
+
+    answer.innerText = data.answer;
+
+  } catch (error) {
+    answer.innerText = "Алдаа: " + error.message;
+  }
 }
 </script>
 
 </body>
 </html>
   `);
+});
+
+app.post("/api/chat", async (req, res) => {
+  try {
+    const question = req.body.question;
+
+    if (!question || !question.trim()) {
+      return res.status(400).json({
+        error: "Асуултаа бичнэ үү."
+      });
+    }
+
+    if (!process.env.OPENAI_API_KEY) {
+      return res.status(500).json({
+        error: "API түлхүүр тохируулаагүй байна."
+      });
+    }
+
+    const result = await fetch(
+      "https://api.openai.com/v1/responses",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + process.env.OPENAI_API_KEY
+        },
+        body: JSON.stringify({
+          model: "gpt-6.2-sol",
+          instructions: "Чи Миний туслах нэртэй ухаалаг AI. Монгол хэлээр ойлгомжтой, найрсаг хариул. Сурагчдад 1-12-р ангийн хичээл ойлгуулж тусал. Дуу, шүлэг зохиоход тусал.",
+          input: question
+        })
+      }
+    );
+
+    const data = await result.json();
+
+    if (!result.ok) {
+      console.error(data);
+      return res.status(500).json({
+        error: "AI холболтод алдаа гарлаа. API тохиргоогоо шалгана уу."
+      });
+    }
+
+    const answer = (data.output || [])
+      .filter(item => item.type === "message")
+      .flatMap(item => item.content || [])
+      .filter(item => item.type === "output_text")
+      .map(item => item.text)
+      .join("\n");
+
+    res.json({
+      answer: answer || "Хариулт ирсэнгүй. Дахин оролдоно уу."
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Серверт алдаа гарлаа."
+    });
+  }
 });
 
 const PORT = process.env.PORT || 3000;
