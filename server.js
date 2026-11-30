@@ -128,7 +128,7 @@ app.post("/api/chat", async (req, res) => {
           "Authorization": "Bearer " + process.env.OPENAI_API_KEY
         },
         body: JSON.stringify({
-          model: "gpt-6.2-sol",
+          model: "gpt-6.2-astra",
           instructions: "Чи Миний туслах нэртэй ухаалаг AI. Монгол хэлээр ойлгомжтой, найрсаг хариул. Сурагчдад 1-12-р ангийн хичээл ойлгуулж тусал. Дуу, шүлэг зохиоход тусал.",
           input: question
         })
