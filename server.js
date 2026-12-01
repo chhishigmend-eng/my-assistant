@@ -141,25 +141,37 @@ async function askAI() {
   }
 }
 function startVoice() {
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+  const SR = window.SpeechRecognition ||
+             window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
-    alert("Таны браузер дуу таних боломжгүй байна.");
+  if (!SR) {
+    alert("Энэ браузер дуу таних боломжгүй байна.");
     return;
   }
 
-  const recognition = new SpeechRecognition();
+  const recognition = new SR();
+
   recognition.lang = "mn-MN";
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  const input = document.getElementById("question");
 
   recognition.onresult = function(event) {
-    document.getElementById("question").value =
-      event.results[0][0].transcript;
+    input.value = event.results[0][0].transcript;
+  };
+
+  recognition.onerror = function(event) {
+    alert("Дуу таних алдаа: " + event.error);
   };
 
   recognition.start();
 }
+  }
+
+  
+
+
 </script>
 
 </body>
