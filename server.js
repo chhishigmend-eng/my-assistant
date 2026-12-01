@@ -79,7 +79,22 @@ button {
   margin-top: 20px;
   color: white;
 }
-</style>
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 700px;
+  margin: 25px auto;
+}
+
+.menu-btn {
+  margin: 0;
+  padding: 18px 8px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  font-size: 15px;
+}</style>
 </head>
 <body>
 
