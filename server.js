@@ -105,6 +105,7 @@ button {
 <h2>💬 Надаас асуугаарай</h2>
 <input id="question" placeholder="Асуултаа бичнэ үү...">
 <button onclick="askAI()">Асуулт илгээх</button>
+<button onclick="startVoice()">🎤 Дуугаар асуух</button>
 <p id="answer"></p>
 </div>
 
@@ -138,6 +139,26 @@ async function askAI() {
   } catch (error) {
     answer.innerText = "Алдаа: " + error.message;
   }
+}
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Таны браузер дуу таних боломжгүй байна.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "mn-MN";
+
+  recognition.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+  };
+
+  recognition.start();
 }
 </script>
 
