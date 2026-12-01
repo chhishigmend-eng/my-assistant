@@ -175,6 +175,7 @@ function startVoice() {
 
 </body>
 </html>
+`);
 });
 
 app.post("/api/chat", async (req, res) => {
