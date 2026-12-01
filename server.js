@@ -13,43 +13,71 @@ app.get("/", (req, res) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Миний туслах AI</title>
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 25px;
-  background: #101426;
-  color: white;
-  font-family: Arial;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
   text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #240052, #7500d9, #c000ff);
 }
-h1 { color: #75a7ff; }
+
+h1 {
+  font-size: 34px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #ff7bff;
+  margin-top: 25px;
+}
+
+h2 {
+  color: #ffffff;
+}
+
+p {
+  font-size: 17px;
+}
+
 .card {
   max-width: 600px;
   margin: 30px auto;
-  padding: 20px;
-  background: #1c2745;
-  border-radius: 20px;
+  padding: 25px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
 }
+
 input {
-  width: 90%;
-  padding: 15px;
-  border-radius: 10px;
-  border: none;
-  font-size: 16px;
-}
-button {
   width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  background: #477cff;
-  color: white;
+  padding: 16px;
+  border-radius: 15px;
   border: none;
-  border-radius: 10px;
   font-size: 17px;
 }
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  background: linear-gradient(90deg, #ff45d4, #743cff);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
 #answer {
   white-space: pre-wrap;
   text-align: left;
   line-height: 1.6;
+  margin-top: 20px;
+  color: white;
 }
 </style>
 </head>
