@@ -111,10 +111,10 @@ button {
 
 <script>
 async function askAI() {
-  const q = document.getElementById("question").value;
+  const q = document.getElementById("question").value.trim();
   const answer = document.getElementById("answer");
 
-  if (!q.trim()) {
+  if (!q) {
     answer.innerText = "Асуултаа бичнэ үү!";
     return;
   }
@@ -126,9 +126,9 @@ async function askAI() {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-  question: q,
-  history: chatHistory
-})
+        question: q,
+        history: chatHistory
+      })
     });
 
     const data = await response.json();
@@ -138,16 +138,18 @@ async function askAI() {
     }
 
     answer.innerText = data.answer;
+
     chatHistory.push({ role: "user", content: q });
-chatHistory.push({ role: "assistant", content: data.answer });
-const speech = new SpeechSynthesisUtterance(data.answer);
+    chatHistory.push({ role: "assistant", content: data.answer });
 
-speech.lang = "mn-MN";
-speech.rate = 0.9;
-speech.pitch = 1;
+    const speech = new SpeechSynthesisUtterance(data.answer);
+    speech.lang = "mn-MN";
+    speech.rate = 0.9;
+    speech.pitch = 1;
 
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(speech);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+
   } catch (error) {
     answer.innerText = "Алдаа: " + error.message;
   }
