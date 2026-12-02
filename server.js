@@ -140,32 +140,93 @@ async function askAI() {
     answer.innerText = "Алдаа: " + error.message;
   }
 }
-function startVoice() {
-  const SR = window.SpeechRecognition ||
-             window.webkitSpeechRecognition;
+let mediaRecorder = null;
+let audioChunks = [];
 
-  if (!SR) {
-    alert("Энэ браузер дуу таних боломжгүй байна.");
+async function startVoice() {
+  const button = document.querySelector(
+    'button[onclick="startVoice()"]'
+  );
+
+  const answer = document.getElementById("answer");
+  const input = document.getElementById("question");
+
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    mediaRecorder.stop();
+    button.innerText = "🎤 Дуугаар асуух";
     return;
   }
 
-  const recognition = new SR();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
 
-  recognition.lang = "mn-MN";
-  recognition.continuous = false;
-  recognition.interimResults = true;
+    const mimeType = MediaRecorder.isTypeSupported("audio/mp4")
+      ? "audio/mp4"
+      : "audio/webm";
 
-  const input = document.getElementById("question");
+    mediaRecorder = new MediaRecorder(stream, { mimeType });
 
-  recognition.onresult = function(event) {
-    input.value = event.results[0][0].transcript;
-  };
+    audioChunks = [];
 
-  recognition.onerror = function(event) {
-    alert("Дуу таних алдаа: " + event.error);
-  };
+    mediaRecorder.ondataavailable = (event) => {
+      if (event.data.size > 0) {
+        audioChunks.push(event.data);
+      }
+    };
 
-  recognition.start();
+    mediaRecorder.onstop = async () => {
+      const audioBlob = new Blob(audioChunks, {
+        type: mediaRecorder.mimeType
+      });
+
+      stream.getTracks().forEach(track => track.stop());
+
+      answer.innerText = "Дууг боловсруулж байна...";
+
+      const reader = new FileReader();
+
+      reader.onloadend = async () => {
+        try {
+          const audioBase64 = reader.result.split(",")[1];
+
+          const response = await fetch("/api/transcribe", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              audioBase64,
+              mimeType: audioBlob.type
+            })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "Дуу таних алдаа");
+          }
+
+          input.value = data.text;
+          await askAI();
+
+        } catch (error) {
+          answer.innerText = "Алдаа: " + error.message;
+        }
+      };
+
+      reader.readAsDataURL(audioBlob);
+    };
+
+    mediaRecorder.start();
+
+    button.innerText = "⏹ Бичлэг дуусгах";
+    answer.innerText = "Таныг сонсож байна...";
+
+  } catch (error) {
+    answer.innerText = "Микрофоны алдаа: " + error.message;
+  }
 }
 
   
@@ -237,7 +298,62 @@ app.post("/api/chat", async (req, res) => {
     });
   }
 });
+app.post("/api/transcribe", async (req, res) => {
+  try {
+    const { audioBase64, mimeType } = req.body;
 
+    if (!audioBase64) {
+      return res.status(400).json({
+        error: "Дуу бичлэг олдсонгүй."
+      });
+    }
+
+    const audioBuffer = Buffer.from(audioBase64, "base64");
+
+    const extension = mimeType.includes("mp4")
+      ? "m4a"
+      : "webm";
+
+    const audioBlob = new Blob([audioBuffer], {
+      type: mimeType
+    });
+
+    const form = new FormData();
+
+    form.append("file", audioBlob, `voice.${extension}`);
+    form.append("model", "gpt-transcribe");
+
+    const response = await fetch(
+      "https://api.openai.com/v1/audio/transcriptions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
+        },
+        body: form
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(500).json({
+        error: data.error?.message || "Дуу танихад алдаа гарлаа."
+      });
+    }
+
+    res.json({
+      text: data.text
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      error: "Дуу боловсруулахад алдаа гарлаа."
+    });
+  }
+});
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
