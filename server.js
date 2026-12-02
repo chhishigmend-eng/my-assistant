@@ -135,7 +135,14 @@ async function askAI() {
     }
 
     answer.innerText = data.answer;
+const speech = new SpeechSynthesisUtterance(data.answer);
 
+speech.lang = "mn-MN";
+speech.rate = 0.9;
+speech.pitch = 1;
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(speech);
   } catch (error) {
     answer.innerText = "Алдаа: " + error.message;
   }
