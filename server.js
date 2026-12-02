@@ -138,6 +138,8 @@ async function askAI() {
     }
 
     answer.innerText = data.answer;
+    chatHistory.push({ role: "user", content: q });
+chatHistory.push({ role: "assistant", content: data.answer });
 const speech = new SpeechSynthesisUtterance(data.answer);
 
 speech.lang = "mn-MN";
