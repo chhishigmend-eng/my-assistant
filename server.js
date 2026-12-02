@@ -125,7 +125,10 @@ async function askAI() {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: q})
+      body: JSON.stringify({
+  question: q,
+  history: chatHistory
+})
     });
 
     const data = await response.json();
@@ -149,7 +152,7 @@ window.speechSynthesis.speak(speech);
 }
 let mediaRecorder = null;
 let audioChunks = [];
-
+let chatHistory = [];
 async function startVoice() {
   const button = document.querySelector(
     'button[onclick="startVoice()"]'
@@ -249,7 +252,9 @@ async function startVoice() {
 app.post("/api/chat", async (req, res) => {
   try {
     const question = req.body.question;
-
+const history = Array.isArray(req.body.history)
+  ? req.body.history.slice(-10)
+  : [];
     if (!question || !question.trim()) {
       return res.status(400).json({
         error: "Асуултаа бичнэ үү."
@@ -273,7 +278,10 @@ app.post("/api/chat", async (req, res) => {
         body: JSON.stringify({
           model: "gpt-6.2-astra",
           instructions: "Чи Миний туслах нэртэй ухаалаг AI. Монгол хэлээр ойлгомжтой, найрсаг хариул. Сурагчдад 1-12-р ангийн хичээл ойлгуулж тусал. Дуу, шүлэг зохиоход тусал.",
-          input: question
+          input: [
+  ...history,
+  { role: "user", content: question }
+]
         })
       }
     );
