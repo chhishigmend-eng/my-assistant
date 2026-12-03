@@ -344,7 +344,7 @@ app.post("/api/transcribe", async (req, res) => {
 
     form.append("file", audioBlob, `voice.${extension}`);
     form.append("model", "gpt-4o-mini-transcribe");
-form.append("language", "mn");
+form.append("prompt", "The audio is in Mongolian. Transcribe the speech in Mongolian Cyrillic.");
     const response = await fetch(
       "https://api.openai.com/v1/audio/transcriptions",
       {
