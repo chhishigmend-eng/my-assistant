@@ -147,9 +147,12 @@ async function askAI() {
     speech.rate = 0.9;
     speech.pitch = 1;
 
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(speech);
 
+speech.text = data.answer;
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(speech);
+    
   } catch (error) {
     answer.innerText = "Алдаа: " + error.message;
   }
