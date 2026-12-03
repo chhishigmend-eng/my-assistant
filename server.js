@@ -143,7 +143,7 @@ async function askAI() {
     chatHistory.push({ role: "assistant", content: data.answer });
 
     const speech = new SpeechSynthesisUtterance(data.answer);
-    speech.lang = "en-US";
+    speech.lang = "mn-MN";
     speech.rate = 0.9;
     speech.pitch = 1;
 
@@ -343,8 +343,8 @@ app.post("/api/transcribe", async (req, res) => {
     const form = new FormData();
 
     form.append("file", audioBlob, `voice.${extension}`);
-    form.append("model", "gpt-transcribe");
-
+    form.append("model", "gpt-4o-mini-transcribe");
+form.append("language", "mn");
     const response = await fetch(
       "https://api.openai.com/v1/audio/transcriptions",
       {
