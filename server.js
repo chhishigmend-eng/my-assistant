@@ -143,7 +143,7 @@ async function askAI() {
     chatHistory.push({ role: "assistant", content: data.answer });
 
     const speech = new SpeechSynthesisUtterance(data.answer);
-    speech.lang = "mn-MN";
+    speech.lang = "en-US";
     speech.rate = 0.9;
     speech.pitch = 1;
 
