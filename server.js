@@ -150,10 +150,10 @@ speakButton.style.padding = "15px";
 speakButton.style.marginTop = "15px";
 speakButton.style.borderRadius = "15px";
 speakButton.style.fontSize = "18px";
-
 speakButton.onclick = () => {
-  const speech = new SpeechSynthesisUtterance(data.answer);
+  const speech = new SpeechSynthesisUtterance();
 
+  speech.text = answer.innerText;
   speech.lang = "mn-MN";
   speech.rate = 0.9;
   speech.pitch = 1;
