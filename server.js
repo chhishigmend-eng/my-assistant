@@ -142,16 +142,27 @@ async function askAI() {
     chatHistory.push({ role: "user", content: q });
     chatHistory.push({ role: "assistant", content: data.answer });
 
-    const speech = new SpeechSynthesisUtterance(data.answer);
-    speech.lang = "mn-MN";
-    speech.rate = 0.9;
-    speech.pitch = 1;
+    const speakButton = document.createElement("button");
 
+speakButton.innerText = "🔊 Хариултыг сонсох";
 
-speech.text = data.answer;
+speakButton.style.padding = "15px";
+speakButton.style.marginTop = "15px";
+speakButton.style.borderRadius = "15px";
+speakButton.style.fontSize = "18px";
 
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(speech);
+speakButton.onclick = () => {
+  const speech = new SpeechSynthesisUtterance(data.answer);
+
+  speech.lang = "mn-MN";
+  speech.rate = 0.9;
+  speech.pitch = 1;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+};
+
+answer.appendChild(speakButton);
     
   } catch (error) {
     answer.innerText = "Алдаа: " + error.message;
