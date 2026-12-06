@@ -221,7 +221,35 @@ newGrade1Question();
 
   <h3>🔢 Математик</h3>
   <p>Тоонуудыг нэмэх, хасах, үржүүлэх.</p>
+<div style="background:#ffffff22;padding:15px;border-radius:15px;">
+  <h3>✏️ Математикийн дасгал</h3>
 
+  <p>1. 12 + 5 = ?</p>
+  <input id="math2a" type="number" placeholder="Хариугаа бич">
+
+  <p>2. 20 - 8 = ?</p>
+  <input id="math2b" type="number" placeholder="Хариугаа бич">
+
+  <p>3. 4 × 3 = ?</p>
+  <input id="math2c" type="number" placeholder="Хариугаа бич">
+
+  <br><br>
+  <button onclick="checkMath2()">Шалгах</button>
+  <p id="math2result"></p>
+</div>
+
+<script>
+function checkMath2() {
+  let score = 0;
+
+  if (Number(document.getElementById("math2a").value) === 17) score++;
+  if (Number(document.getElementById("math2b").value) === 12) score++;
+  if (Number(document.getElementById("math2c").value) === 12) score++;
+
+  document.getElementById("math2result").innerText =
+    "⭐ Таны оноо: " + score + " / 3";
+}
+</script>
   <h3>📖 Монгол хэл</h3>
   <p>Үг, өгүүлбэр уншиж бичих.</p>
 
