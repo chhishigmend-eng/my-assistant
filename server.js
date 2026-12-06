@@ -108,7 +108,49 @@ button {
 <button onclick="startVoice()">🎤 Дуугаар асуух</button>
 <p id="answer"></p>
 </div>
+<div class="card">
+<h2>📚 Сургалтын хэсэг</h2>
 
+<details>
+<summary>1-р анги</summary>
+<p>Монгол хэл</p>
+<p>Математик</p>
+<p>Англи хэл</p>
+<p>Хүн ба байгаль</p>
+</details>
+
+<details>
+<summary>2-р анги</summary>
+<p>Монгол хэл</p>
+<p>Математик</p>
+<p>Англи хэл</p>
+<p>Хүн ба байгаль</p>
+</details>
+
+<details>
+<summary>3-р анги</summary>
+<p>Монгол хэл</p>
+<p>Математик</p>
+<p>Англи хэл</p>
+<p>Хүн ба байгаль</p>
+</details>
+
+<details>
+<summary>4-р анги</summary>
+<p>Монгол хэл</p>
+<p>Математик</p>
+<p>Англи хэл</p>
+<p>Хүн ба байгаль</p>
+</details>
+
+<details>
+<summary>5-р анги</summary>
+<p>Монгол хэл</p>
+<p>Математик</p>
+<p>Англи хэл</p>
+<p>Хүн ба байгаль</p>
+</details>
+</div>
 <script>
 async function askAI() {
   const q = document.getElementById("question").value.trim();
