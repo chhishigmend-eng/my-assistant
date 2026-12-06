@@ -240,16 +240,46 @@ newGrade1Question();
 
 <script>
 function checkMath2() {
-  let score = 0;
+  const questions = [
+    {
+      id: "math2a",
+      answer: 17,
+      hint: "12 дээр 5-ыг нэмэхдээ эхлээд 12 дээр 3 нэмээд, дараа нь 2 нэмээрэй."
+    },
+    {
+      id: "math2b",
+      answer: 12,
+      hint: "20-оос 8-ыг хасахдаа эхлээд 10 хүртэл буулгаад үзээрэй."
+    },
+    {
+      id: "math2c",
+      answer: 12,
+      hint: "4 × 3 гэдэг нь 4-ийг 3 удаа нэмэх гэсэн үг."
+    }
+  ];
 
-  if (Number(document.getElementById("math2a").value) === 17) score++;
-  if (Number(document.getElementById("math2b").value) === 12) score++;
-  if (Number(document.getElementById("math2c").value) === 12) score++;
+  let score = 0;
+  let feedback = [];
+
+  questions.forEach((q, index) => {
+    const value = document.getElementById(q.id).value;
+
+    if (value === "") {
+      feedback.push(`${index + 1}. Хариугаа бичээрэй.`);
+    } else if (Number(value) === q.answer) {
+      score++;
+      feedback.push(`${index + 1}. 🎉 Маш сайн! Зөв байна.`);
+    } else {
+      feedback.push(
+        `${index + 1}. 😊 Дахин оролдоорой!\n${q.hint}`
+      );
+    }
+  });
 
   document.getElementById("math2result").innerText =
-    "⭐ Таны оноо: " + score + " / 3";
+    feedback.join("\n\n") +
+    `\n\n⭐ Таны оноо: ${score} / 3`;
 }
-</script>
   <h3>📖 Монгол хэл</h3>
   <p>Үг, өгүүлбэр уншиж бичих.</p>
 
