@@ -140,7 +140,44 @@ button {
 <summary>Хариуг харах</summary>
 <p>Хариу: 7</p>
 </details>
+<h3>🎮 Өөрийгөө сорих</h3>
 
+<p id="mathQuestion">3 + 4 = ?</p>
+
+<input
+id="mathAnswer"
+type="number"
+placeholder="Хариугаа бичээрэй"
+>
+
+<button onclick="checkGrade1Math()">
+Шалгах
+</button>
+
+<p id="mathResult"></p>
+<p>⭐ Оноо: <span id="mathScore">0</span></p>
+
+<script>
+let grade1Score = 0;
+
+function checkGrade1Math() {
+  const answer = document.getElementById("mathAnswer").value;
+  const result = document.getElementById("mathResult");
+
+  if (answer === "") {
+    result.innerText = "Хариугаа бичээрэй!";
+    return;
+  }
+
+  if (Number(answer) === 7) {
+    grade1Score++;
+    result.innerText = "🎉 Маш сайн! Зөв хариуллаа!";
+    document.getElementById("mathScore").innerText = grade1Score;
+  } else {
+    result.innerText = "😊 Дахин бодоод үзээрэй!";
+  }
+}
+</script>
 </details>
 <p>Англи хэл</p>
 <p>Хүн ба байгаль</p>
