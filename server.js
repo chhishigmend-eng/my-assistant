@@ -244,17 +244,17 @@ function checkMath2() {
     {
       id: "math2a",
       answer: 17,
-      hint: "12 дээр 5-ыг нэмэхдээ эхлээд 12 дээр 3 нэмээд, дараа нь 2 нэмээрэй."
+      explanation: "12 дээр 5-ыг нэмнэ. 12 + 5 = 17."
     },
     {
       id: "math2b",
       answer: 12,
-      hint: "20-оос 8-ыг хасахдаа эхлээд 10 хүртэл буулгаад үзээрэй."
+      explanation: "20-оос 8-ыг хасна. 20 - 8 = 12."
     },
     {
       id: "math2c",
       answer: 12,
-      hint: "4 × 3 гэдэг нь 4-ийг 3 удаа нэмэх гэсэн үг."
+      explanation: "4 × 3 гэдэг нь 4-ийг 3 удаа нэмнэ гэсэн үг. 4 + 4 + 4 = 12."
     }
   ];
 
@@ -262,24 +262,30 @@ function checkMath2() {
   let feedback = [];
 
   questions.forEach((q, index) => {
-    const value = document.getElementById(q.id).value;
+    const value = document.getElementById(q.id).value.trim();
 
     if (value === "") {
-      feedback.push(`${index + 1}. Хариугаа бичээрэй.`);
+      feedback.push(
+        `${index + 1}. ⚠️ Хариугаа бичээрэй.`
+      );
     } else if (Number(value) === q.answer) {
       score++;
-      feedback.push(`${index + 1}. 🎉 Маш сайн! Зөв байна.`);
+      feedback.push(
+        `${index + 1}. ✅ Маш сайн! Зөв бодлоо.`
+      );
     } else {
       feedback.push(
-        `${index + 1}. 😊 Дахин оролдоорой!\n${q.hint}`
+        `${index + 1}. ❌ Дахин оролдоорой.\n` +
+        `📚 Багшийн тайлбар: ${q.explanation}`
       );
     }
   });
 
   document.getElementById("math2result").innerText =
     feedback.join("\n\n") +
-    `\n\n⭐ Таны оноо: ${score} / 3`;
+    `\n\n⭐ Таны оноо: ${score}/3`;
 }
+</script>
   <h3>📖 Монгол хэл</h3>
   <p>Үг, өгүүлбэр уншиж бичих.</p>
 
