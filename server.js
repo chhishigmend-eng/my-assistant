@@ -159,6 +159,26 @@ placeholder="Хариугаа бичээрэй"
 
 <script>
 let grade1Score = 0;
+let correctAnswer = 0;
+
+function newGrade1Question() {
+  let a = Math.floor(Math.random() * 10) + 1;
+  let b = Math.floor(Math.random() * 10) + 1;
+
+  let operation = Math.random() < 0.5 ? "+" : "-";
+
+  if (operation === "-" && a < b) {
+    [a, b] = [b, a];
+  }
+
+  correctAnswer = operation === "+" ? a + b : a - b;
+
+  document.getElementById("mathQuestion").innerText =
+    a + " " + operation + " " + b + " = ?";
+
+  document.getElementById("mathAnswer").value = "";
+  document.getElementById("mathResult").innerText = "";
+}
 
 function checkGrade1Math() {
   const answer = document.getElementById("mathAnswer").value;
@@ -169,14 +189,20 @@ function checkGrade1Math() {
     return;
   }
 
-  if (Number(answer) === 7) {
+  if (Number(answer) === correctAnswer) {
     grade1Score++;
-    result.innerText = "🎉 Маш сайн! Зөв хариуллаа!";
+
     document.getElementById("mathScore").innerText = grade1Score;
+
+    result.innerText = "🎉 Маш сайн! Зөв хариуллаа!";
+
+    setTimeout(newGrade1Question, 1200);
   } else {
-    result.innerText = "😊 Дахин бодоод үзээрэй!";
+    result.innerText = "😊 Дахин оролдоорой!";
   }
 }
+
+newGrade1Question();
 </script>
 </details>
 <p>Англи хэл</p>
