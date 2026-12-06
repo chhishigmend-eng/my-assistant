@@ -114,7 +114,34 @@ button {
 <details>
 <summary>1-р анги</summary>
 <p>Монгол хэл</p>
-<p>Математик</p>
+<details>
+<summary>🔢 Математик — Хичээлүүд</summary>
+
+<h3>1. Тоо таних</h3>
+<p>1-ээс 100 хүртэлх тоог сурцгаая.</p>
+
+<h3>2. Нэмэх үйлдэл</h3>
+<p>2 + 3 = ?</p>
+<details>
+<summary>Хариуг харах</summary>
+<p>Хариу: 5</p>
+</details>
+
+<h3>3. Хасах үйлдэл</h3>
+<p>5 - 2 = ?</p>
+<details>
+<summary>Хариуг харах</summary>
+<p>Хариу: 3</p>
+</details>
+
+<h3>4. Дасгал</h3>
+<p>3 + 4 = ?</p>
+<details>
+<summary>Хариуг харах</summary>
+<p>Хариу: 7</p>
+</details>
+
+</details>
 <p>Англи хэл</p>
 <p>Хүн ба байгаль</p>
 </details>
