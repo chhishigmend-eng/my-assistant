@@ -1,0 +1,11 @@
+{
+  "name":"Миний туслах AI",
+  "short_name":"Миний туслах",
+  "description":"Монгол хэлтэй хүүхдийн суралцах ухаалаг туслах",
+  "start_url":"/",
+  "display":"standalone",
+  "background_color":"#26005f",
+  "theme_color":"#6d16d7",
+  "lang":"mn",
+  "icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
